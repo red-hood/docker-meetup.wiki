@@ -1,9 +1,9 @@
 # PID and mount namespaces
 
-## Prepare a busybox environment
+## Prepare a busybox environment  
 `mkdir -p /container/{1,2}`  
 `sudo chmod a+w /container/{1,2}`  
-`cd /container/`
+`cd /container/`  
 `sudo busybox --install 1; sudo busybox --install 2`  
 `mkdir {1,2}/proc`  
 
@@ -12,7 +12,6 @@ Still old /proc mount
 `sudo unshare -p -f /container/1/sh`  
 `ps w`  
 `readlink /proc/self` -- bang!  
-
 `ps w`  
 
 Show process in root namespace
@@ -23,9 +22,9 @@ Show process in root namespace
 `mount -t proc  proc /proc`  
 `ps w`  
 
-## Do the same stuff in container 2, show which processes are visible where
+## Do the same stuff in container 2, show which processes are visible where  
 
-## Add mount namespaces
+## Add mount namespaces  
 1. Make sure / is mounted private:  
 `sudo mount --make-private /`  
 2. Create new mount and PID namespace:  
